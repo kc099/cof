@@ -73,7 +73,7 @@ class _FirstScreenState extends State<FirstScreen> {
 
   void _startTimers() {
     if (_timer == null || !_timer!.isActive) {
-      _timer = Timer.periodic(Duration(milliseconds: 60000), (timer) {
+      _timer = Timer.periodic(Duration(milliseconds: 10000), (timer) {
         _fetchDataFromServer();
       });
     }
@@ -85,9 +85,8 @@ class _FirstScreenState extends State<FirstScreen> {
       if (response.statusCode == 200) {
         final responseBody = response.body.replaceAll(RegExp(r'[{}"]'), '');
         List<String> values = responseBody.split(',');
-        double rawPercentage =
-            (((_parseToDouble(values[10]) - 1.2) * 100 / 2.1));
-        _batterypercent = ((rawPercentage - 90) * 10).round().clamp(0, 100);
+        double voltage = _parseToDouble(values[9]);
+        _batterypercent = (((voltage - 2.1) / 0.9) * 100).round().clamp(0, 100);
         setState(() {
           _batterypercent = _batterypercent;
         });
